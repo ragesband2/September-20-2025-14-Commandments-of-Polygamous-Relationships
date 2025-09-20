@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14 Commandments of Polygamous Relationships</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transition: background 0.3s ease;
+        }
+
+        .link-cell {
+            position: relative;
+        }
+
+        .link-title {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 5px;
+        }
+
+        .link-title:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .content-display {
+            margin-top: 30px;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            min-height: 200px;
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            filter: saturate(1) hue-rotate(0deg);
+        }
+
+        .gallery-image.animate-color {
+            animation: colorShift 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes colorShift {
+            0% { filter: saturate(1) hue-rotate(0deg); }
+            50% { filter: saturate(1.5) hue-rotate(180deg); }
+            100% { filter: saturate(2) hue-rotate(360deg); }
+        }
+
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-style: italic;
+        }
+
+        .speaking-icon {
+            margin-right: 10px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>14 Commandments of Polygamous Relationships</h1>
+        
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="links-table-body">
+                    <!-- Table rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="content-display" class="content-display">
+            <div id="voice-indicator" class="voice-indicator" style="display: none;">
+                <span class="speaking-icon">🎤</span>
+                <span id="voice-status">AI Voice Reading...</span>
+            </div>
+            
+            <div id="url-display"></div>
+            <div id="images-container" class="image-gallery"></div>
+        </div>
+
+        <footer>
+            Interactive Polygamous Relationship Guide • All Rights Reserved
+        </footer>
+    </div>
+
+    <script>
+        // List of links with their titles
+        const links = [
+            { id: 1, url: "https://ragesband2.github.io/September-20-2025-10-Commandments-of-Polyamorous-Relationship/", title: "10 Commandments of Polyamorous Relationship" },
+            { id: 2, url: "https://ragesband2.github.io/September-20-2025-Interactive-Data-Table/", title: "Interactive Data Table" },
+            { id: 3, url: "https://ragesband2.github.io/September-20-2025-Relationship-Rules-Table/", title: "Relationship Rules Table" },
+            { id: 4, url: "https://ragesband2.github.io/September-20-2025-Relationship-Dynamics/", title: "Relationship Dynamics" },
+            { id: 5, url: "https://ragesband2.github.io/September-20-2025-Mga-Mamahaling-Kadormates-sa-Casa-Consuelo/", title: "Mga Mamahaling Kadormates sa Casa Consuelo" },
+            { id: 6, url: "https://ragesband2.github.io/September-20-2025-Interactive-Table/", title: "Interactive Table" },
+            { id: 7, url: "https://ragesband2.github.io/September-20-2025-Relationship-Dynamics-Table/", title: "Relationship Dynamics Table" },
+            { id: 8, url: "https://ragesband2.github.io/September-20-2025-Interactive-Reflection-Table/", title: "Interactive Reflection Table" },
+            { id: 9, url: "https://ragesband2.github.io/September-20-2025-Relationship-Table/", title: "Relationship Table" },
+            { id: 10, url: "https://ragesband2.github.io/September-20-2025-Pentagon-Warriors/", title: "Pentagon Warriors" },
+            { id: 11, url: "https://ragesband2.github.io/September-20-2025-Interactive-Table-with-Special-Effects/", title: "Interactive Table with Special Effects" },
+            { id: 12, url: "https://ragesband2.github.io/September-20-2025-Interactive-Table-2/", title: "Interactive Table 2" },
+            { id: 13, url: "https://ragesband2.github.io/September-20-2025-Relationship-Philosophy-Table/", title: "Relationship Philosophy Table" },
+            { id: 14, url: "https://ragesband2.github.io/September-20-2025-Relationship-Perspectives/", title: "Relationship Perspectives" }
+        ];
+
+        // Populate the table
+        function populateTable() {
+            const tbody = document.getElementById('links-table-body');
+            tbody.innerHTML = '';
+            
+            links.forEach(link => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${link.id}</td>
+                    <td>${link.title}</td>
+                    <td class="link-cell">
+                        <a href="#" class="link-title" data-id="${link.id}">${link.title}</a>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Initialize speech synthesis
+        const synth = window.speechSynthesis;
+
+        // Function to speak text
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                
+                return new Promise((resolve) => {
+                    utterance.onend = resolve;
+                    synth.speak(utterance);
+                });
+            }
+            return Promise.resolve();
+        }
+
+        // Function to generate placeholder images
+        function generateImages(count = 5) {
+            const container = document.getElementById('images-container');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < count; i++) {
+                const img = document.createElement('img');
+                img.src = `https://picsum.photos/seed/poly${i + 1}/300/200.jpg`;
+                img.alt = `Polygamy relationship image ${i + 1}`;
+                img.className = 'gallery-image';
+                container.appendChild(img);
+            }
+        }
+
+        // Handle link clicks
+        async function handleLinkClick(event) {
+            event.preventDefault();
+            const linkElement = event.target.closest('.link-title');
+            if (!linkElement) return;
+            
+            const linkId = parseInt(linkElement.dataset.id);
+            const link = links.find(l => l.id === linkId);
+            
+            if (!link) return;
+            
+            // Show content display area
+            const contentDisplay = document.getElementById('content-display');
+            contentDisplay.style.display = 'block';
+            
+            // Display URL
+            const urlDisplay = document.getElementById('url-display');
+            urlDisplay.innerHTML = `<h3>URL:</h3><p>${link.url}</p>`;
+            
+            // Show voice indicator
+            const voiceIndicator = document.getElementById('voice-indicator');
+            voiceIndicator.style.display = 'flex';
+            document.getElementById('voice-status').textContent = 'AI Voice Reading...';
+            
+            // Speak the title
+            await speakText(`Reading title: ${link.title}`);
+            
+            // Hide voice indicator
+            voiceIndicator.style.display = 'none';
+            
+            // Generate and animate images
+            generateImages();
+            setTimeout(() => {
+                const images = document.querySelectorAll('.gallery-image');
+                images.forEach(img => {
+                    img.classList.add('animate-color');
+                });
+            }, 500);
+        }
+
+        // Add event listeners
+        document.addEventListener('DOMContentLoaded', () => {
+            populateTable();
+            
+            // Add click event to all link titles
+            document.addEventListener('click', handleLinkClick);
+        });
+    </script>
+</body>
+</html>
